@@ -110,16 +110,18 @@ const ProfileSettings = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div className="space-y-3">
-                                <label className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-1">Organization Name</label>
+                                <label className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-1">
+                                    {user?.role === 'student' ? 'Student Name' : 'Organization Name'}
+                                </label>
                                 <div className="relative group">
-                                    <span className="absolute left-5 top-1/2 -translate-y-1/2 text-lg grayscale group-focus-within:grayscale-0 transition-all">🏢</span>
+                                    <span className="absolute left-5 top-1/2 -translate-y-1/2 text-lg grayscale group-focus-within:grayscale-0 transition-all">{user?.role === 'student' ? '🎓' : '🏢'}</span>
                                     <input
                                         type="text"
                                         name="name"
                                         value={formData.name}
                                         onChange={handleChange}
                                         className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 rounded-[1.5rem] pl-14 pr-6 py-4.5 font-bold text-slate-900 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none"
-                                        placeholder="Username / Organization Name"
+                                        placeholder={user?.role === 'student' ? "Your Full Name" : "Username / Organization Name"}
                                     />
                                 </div>
                             </div>
@@ -164,7 +166,7 @@ const ProfileSettings = () => {
                                         onChange={handleChange}
                                         rows="3"
                                         className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 rounded-[1.5rem] pl-14 pr-6 py-4.5 font-bold text-slate-900 dark:text-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none resize-none"
-                                        placeholder="Full organizational address..."
+                                        placeholder={user?.role === 'student' ? "Campus / Hostel Address" : "Full organizational address..."}
                                     ></textarea>
                                 </div>
                             </div>

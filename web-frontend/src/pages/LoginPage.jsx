@@ -20,6 +20,7 @@ const LoginPage = () => {
             else if (user.role === 'ngo') navigate('/ngo/dashboard');
             else if (user.role === 'admin') navigate('/admin/dashboard');
             else if (user.role === 'staff') navigate('/staff/dashboard');
+            else if (user.role === 'student') navigate('/student/dashboard');
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid email or password');
         } finally {

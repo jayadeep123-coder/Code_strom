@@ -284,3 +284,5 @@ exports.studentClaim = async (req, res) => {
         res.status(500).json({ message: 'Student claim failed', error: error.message });
     }
 };
+
+

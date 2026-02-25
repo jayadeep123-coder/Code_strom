@@ -15,6 +15,17 @@ exports.createListing = async (req, res) => {
                 : `/uploads/${req.file.filename}`;
         }
 
+        // Logic to ensure isDiscounted is correct
+        if (listingData.targetAudience === 'student' || listingData.targetAudience === 'all') {
+            if (listingData.price && parseFloat(listingData.price) > 0) {
+                listingData.isDiscounted = true;
+            }
+        }
+
+        // Parse booleans from FormData strings
+        if (listingData.isDiscounted === 'true') listingData.isDiscounted = true;
+        if (listingData.isDiscounted === 'false') listingData.isDiscounted = false;
+
         // Default location to provider's location if not provided
         if (!listingData.location) {
             listingData.location = req.user.location;
@@ -51,8 +62,10 @@ exports.getListings = async (req, res) => {
 
         if (category) query.category = category;
         if (type) query.listingType = type;
-        if (targetAudience) query.targetAudience = targetAudience;
-        if (isDiscounted !== undefined) query.isDiscounted = isDiscounted === 'true';
+        if (targetAudience) {
+            query.targetAudience = { $in: [targetAudience, 'all'] };
+        }
+        if (isDiscounted === 'true' || isDiscounted === true) query.isDiscounted = true;
 
         if (search) {
             // Find providers matching search to include them in the query

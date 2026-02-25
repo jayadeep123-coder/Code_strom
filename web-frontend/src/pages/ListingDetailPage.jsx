@@ -316,6 +316,17 @@ const ListingDetailPage = () => {
                                 </div>
                             </div>
 
+                            <div className="bg-white/5 p-6 rounded-3xl border border-white/5 mb-8 flex justify-between items-center">
+                                <div>
+                                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Price per unit</div>
+                                    <div className="text-3xl font-black text-white">₹{listing.price}</div>
+                                </div>
+                                <div className="text-right">
+                                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Market Price</div>
+                                    <div className="text-lg font-bold text-slate-500 line-through">₹{listing.originalPrice}</div>
+                                </div>
+                            </div>
+
                             <button
                                 onClick={async () => {
                                     try {

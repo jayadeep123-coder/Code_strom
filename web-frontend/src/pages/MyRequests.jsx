@@ -34,13 +34,13 @@ const MyRequests = () => {
     };
 
     return (
-        <DashboardLayout title={user.role === 'provider' ? "Incoming Requests" : "My Food Requests"}>
+        <DashboardLayout title={user.role === 'provider' ? "Incoming Requests" : user.role === 'student' ? "My Orders" : "My Food Requests"}>
             <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
                 <table className="w-full text-left border-collapse">
                     <thead>
                         <tr className="bg-slate-50 border-b">
                             <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">Listing</th>
-                            <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">{user.role === 'provider' ? 'From NGO' : 'To Provider'}</th>
+                            <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">{user.role === 'provider' ? 'Requester' : 'Provider'}</th>
                             <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">Quantity</th>
                             <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">Status</th>
                             <th className="px-8 py-5 text-sm font-black text-slate-500 uppercase tracking-widest">Actions</th>

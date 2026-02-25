@@ -23,6 +23,7 @@ const ProviderDashboard = () => {
                 setStats({
                     active: activeListings.length,
                     completed: allListings.filter(l => l.status === 'picked-up').length,
+                    studentDeals: allListings.filter(l => l.status === 'picked-up' && l.targetAudience === 'student').length,
                     impact: 45 // Example impact score
                 });
             } catch (err) {
@@ -35,10 +36,11 @@ const ProviderDashboard = () => {
     return (
         <DashboardLayout title="Dashboard Overview">
             {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                 {[
                     { label: 'Active Listings', value: stats.active, color: 'from-blue-500 to-blue-700', icon: '📦' },
-                    { label: 'Pickups Completed', value: stats.completed, color: 'from-green-500 to-green-700', icon: '✅' },
+                    { label: 'NGO Pickups', value: stats.completed, color: 'from-green-500 to-green-700', icon: '✅' },
+                    { label: 'Student Deals', value: stats.studentDeals, color: 'from-indigo-500 to-indigo-700', icon: '🎓' },
                     { label: 'Impact Score', value: stats.impact, color: 'from-purple-500 to-purple-700', icon: '🌱' },
                 ].map((stat, i) => (
                     <div key={i} className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] shadow-sm border border-slate-100 dark:border-slate-800 relative overflow-hidden group hover:shadow-xl transition-all duration-300">

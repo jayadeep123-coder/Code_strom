@@ -157,7 +157,7 @@ const App = () => {
                             <Route
                                 path="/ngo/requests"
                                 element={
-                                    <ProtectedRoute allowedRoles={['ngo']}>
+                                    <ProtectedRoute allowedRoles={['ngo', 'student']}>
                                         <MyRequests />
                                     </ProtectedRoute>
                                 }
@@ -196,6 +196,8 @@ const App = () => {
                                     </ProtectedRoute>
                                 }
                             />
+
+
 
                             {/* Admin Routes */}
                             <Route

@@ -12,7 +12,10 @@ const AddListingPage = () => {
         pickupTime: '',
         expiryTime: '',
         description: '',
-        listingType: 'regular'
+        targetAudience: 'ngo',
+        isDiscounted: false,
+        price: '',
+        originalPrice: ''
     });
     const [image, setImage] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -103,6 +106,47 @@ const AddListingPage = () => {
                         <div className="md:col-span-2">
                             <label className="block text-sm font-bold text-slate-700 mb-2">Additional Notes (Optional)</label>
                             <textarea name="description" rows="3" className="w-full px-5 py-4 rounded-2xl border border-slate-200 text-slate-900 outline-none" value={formData.description} onChange={handleInputChange}></textarea>
+                        </div>
+
+                        <div className="md:col-span-2 space-y-4 pt-4 border-t border-slate-100">
+                            <div>
+                                <label className="block text-sm font-bold text-slate-700 mb-2">Target Audience</label>
+                                <div className="flex gap-4">
+                                    {['ngo', 'student', 'all'].map(role => (
+                                        <button
+                                            key={role}
+                                            type="button"
+                                            onClick={() => setFormData({ ...formData, targetAudience: role })}
+                                            className={`px-6 py-3 rounded-xl font-bold capitalize transition-all border ${formData.targetAudience === role ? 'bg-green-600 text-white border-green-600 shadow-lg shadow-green-100' : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-slate-300'}`}
+                                        >
+                                            {role === 'all' ? 'Everyone' : role.toUpperCase()}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {formData.targetAudience !== 'ngo' && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
+                                    <div>
+                                        <label className="block text-sm font-bold text-slate-700 mb-2">Selling Price (₹)</label>
+                                        <input
+                                            type="number" name="price" required={formData.targetAudience !== 'ngo'}
+                                            placeholder="Discounted Price"
+                                            className="w-full px-5 py-4 rounded-2xl border border-slate-200 text-slate-900 focus:border-green-600 outline-none"
+                                            value={formData.price} onChange={handleInputChange}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-slate-700 mb-2">Original Price (₹)</label>
+                                        <input
+                                            type="number" name="originalPrice" required={formData.targetAudience !== 'ngo'}
+                                            placeholder="Market Price"
+                                            className="w-full px-5 py-4 rounded-2xl border border-slate-200 text-slate-900 focus:border-green-600 outline-none"
+                                            value={formData.originalPrice} onChange={handleInputChange}
+                                        />
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         <div className="md:col-span-2">

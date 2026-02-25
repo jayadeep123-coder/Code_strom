@@ -38,9 +38,9 @@ const DashboardLayout = ({ title, children }) => {
     ];
     const studentNav = [
         { label: 'Portal Home', path: '/student/dashboard', icon: '🎓' },
-        { label: 'Campus Deals', path: '/student/marketplace', icon: '💸' },
-        { label: 'Active Claims', path: '/student/requests', icon: '📦' },
-        { label: 'Settings', path: '/profile', icon: '⚙️' },
+        { label: 'Discount Deals', path: '/student/marketplace', icon: '💸' },
+        { label: 'My Orders', path: '/student/requests', icon: '📦' },
+        { label: 'Profile', path: '/profile', icon: '⚙️' },
     ];
 
     const navMap = { provider: providerNav, ngo: ngoNav, admin: adminNav, staff: staffNav, student: studentNav };

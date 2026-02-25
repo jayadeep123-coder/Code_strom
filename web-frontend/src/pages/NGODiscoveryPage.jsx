@@ -37,7 +37,7 @@ const NGODiscoveryPage = () => {
 
                 if (user?.role === 'provider') {
                     ngoRes = await api.get('/discovery/ngos', { params });
-                } else if (user?.role === 'ngo') {
+                } else if (user?.role === 'ngo' || user?.role === 'student') {
                     providerRes = await api.get('/discovery/providers', { params });
                 } else {
                     [ngoRes, providerRes] = await Promise.all([
@@ -149,7 +149,17 @@ const NGODiscoveryPage = () => {
                                                     <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{partner.type}</span>
                                                 </div>
                                                 <h3 className="font-black text-slate-900 mb-1">{partner.name}</h3>
-                                                <p className="text-xs text-slate-500 mb-3">{partner.address}</p>
+                                                <p className="text-xs text-slate-500 mb-2 truncate">{partner.address}</p>
+                                                {partner.type === 'provider' && (
+                                                    <div className="flex items-center gap-2 mb-3">
+                                                        <div className="bg-green-50 text-green-600 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-green-100 italic">
+                                                            🎓 Student Deals
+                                                        </div>
+                                                        <div className="bg-emerald-50 text-emerald-600 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-emerald-100 italic">
+                                                            💎 Up to 70% Off
+                                                        </div>
+                                                    </div>
+                                                )}
                                                 <a
                                                     href={`tel:${partner.phone}`}
                                                     className={`inline-block w-full text-white text-center text-xs font-bold py-2 rounded-xl transition-transform active:scale-95 ${partner.type === 'ngo' ? 'bg-blue-600 shadow-lg shadow-blue-200' : 'bg-red-600 shadow-lg shadow-red-200'}`}

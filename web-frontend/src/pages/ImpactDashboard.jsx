@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import PublicNavbar from '../components/PublicNavbar';
 import api from '../api/axios';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
@@ -29,19 +30,9 @@ const ImpactDashboard = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-900 text-white p-8 lg:p-16">
-            <header className="max-w-7xl mx-auto flex justify-between items-center mb-16">
-                <Link to="/" className="flex items-center gap-2">
-                    <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-green-900/40">F</div>
-                    <span className="text-2xl font-bold tracking-tight">FoodBridge</span>
-                    <span className="ml-2 px-3 py-1 bg-green-600/20 text-green-500 rounded-full text-xs font-black uppercase tracking-widest border border-green-600/30">Impact Live</span>
-                </Link>
-                <Link to="/register" className="bg-white text-slate-900 font-bold px-8 py-3 rounded-2xl hover:bg-green-600 hover:text-white transition-all shadow-xl shadow-white/10">
-                    Join the Mission
-                </Link>
-            </header>
-
-            <main className="max-w-7xl mx-auto">
+        <div className="page-bg min-h-screen text-white">
+            <PublicNavbar />
+            <main className="max-w-7xl mx-auto p-8 lg:p-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-16">
                     <div>
                         <h1 className="text-6xl font-black mb-6 leading-none">Making Every <br /><span className="text-green-500">Gram Count.</span></h1>

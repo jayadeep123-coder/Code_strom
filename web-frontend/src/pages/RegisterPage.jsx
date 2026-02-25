@@ -49,14 +49,12 @@ const RegisterPage = () => {
 
     return (
         <div className="page-bg min-h-screen flex">
-            {/* Ambient blobs */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
                 <div className="absolute -top-40 -right-40 w-96 h-96 bg-green-600/15 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl"></div>
             </div>
 
             <div className="relative z-10 w-full flex">
-                {/* Sidebar */}
                 <div className="hidden lg:flex lg:w-80 xl:w-96 glass border-r border-white/5 flex-col p-10">
                     <Link to="/" className="flex items-center gap-3 mb-12">
                         <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-700 rounded-xl flex items-center justify-center font-black text-white text-lg">F</div>
@@ -64,8 +62,6 @@ const RegisterPage = () => {
                     </Link>
                     <h2 className="text-3xl font-black text-white mb-3">Join Our Mission</h2>
                     <p className="text-slate-400 mb-12 leading-relaxed">Create an account to start impacting lives and reducing waste.</p>
-
-                    {/* Steps */}
                     <div className="space-y-6">
                         {[
                             { n: 1, label: 'Choose Role', desc: 'Provider or NGO' },
@@ -84,26 +80,15 @@ const RegisterPage = () => {
                     </div>
                 </div>
 
-                {/* Main content */}
                 <div className="flex-1 flex items-center justify-center p-6 py-12">
                     <div className="w-full max-w-lg">
-                        {/* Mobile header */}
-                        <div className="flex items-center gap-2 mb-8 lg:hidden">
-                            <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-green-700 rounded-lg flex items-center justify-center text-white font-bold text-sm">F</div>
-                            <span className="text-lg font-black">Food<span className="gradient-text">Bridge</span></span>
-                        </div>
-
                         {step === 1 ? (
                             <div>
                                 <h3 className="text-3xl font-black text-white mb-2">Select Your Role</h3>
                                 <p className="text-slate-400 mb-10">How will you use FoodBridge?</p>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     {roles.map((r) => (
-                                        <button
-                                            key={r.key}
-                                            onClick={() => handleRoleSelect(r.key)}
-                                            className="glass rounded-2xl p-8 text-left border border-white/5 hover:border-green-500/50 transition-all group dash-card"
-                                        >
+                                        <button key={r.key} onClick={() => handleRoleSelect(r.key)} className="glass rounded-2xl p-8 text-left border border-white/5 hover:border-green-500/50 transition-all group dash-card">
                                             <div className="text-4xl mb-5 group-hover:scale-110 transition-transform inline-block">{r.icon}</div>
                                             <h4 className="text-lg font-bold text-white mb-2">{r.title}</h4>
                                             <p className="text-slate-500 text-sm leading-relaxed">{r.desc}</p>
@@ -121,10 +106,8 @@ const RegisterPage = () => {
                                 <button onClick={() => setStep(1)} className="flex items-center gap-2 text-green-400 font-bold mb-6 hover:text-green-300 transition-colors text-sm">
                                     ← Back
                                 </button>
-                                <h3 className="text-3xl font-black text-white mb-1">
-                                    Complete Profile
-                                </h3>
-                                <p className="text-slate-400 mb-8 text-sm">Registering as a <span className="text-green-400 font-semibold">{role === 'provider' ? 'Food Provider' : role === 'student' ? 'Student' : 'NGO / Charity'}</span></p>
+                                <h3 className="text-3xl font-black text-white mb-1">Complete Profile</h3>
+                                <p className="text-slate-400 mb-8 text-sm">Registering as a <span className="text-green-400 font-semibold">{role === 'provider' ? 'Food Provider' : role === 'student' ? 'Verified Student' : 'NGO / Charity'}</span></p>
 
                                 {error && (
                                     <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-xl mb-6 text-sm font-medium">
@@ -134,8 +117,10 @@ const RegisterPage = () => {
 
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Organization Name</label>
-                                        <input type="text" name="name" required className={inputClass} placeholder="e.g. Green Kitchen Restaurant" value={formData.name} onChange={handleInputChange} />
+                                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                                            {role === 'student' ? 'Student Name' : 'Organization Name'}
+                                        </label>
+                                        <input type="text" name="name" required className={inputClass} placeholder={role === 'student' ? "Full Name" : "e.g. Green Kitchen Restaurant"} value={formData.name} onChange={handleInputChange} />
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div>
@@ -144,12 +129,12 @@ const RegisterPage = () => {
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Phone</label>
-                                            <input type="tel" name="phone" required className={inputClass} placeholder="+1 555 0100" value={formData.phone} onChange={handleInputChange} />
+                                            <input type="tel" name="phone" required className={inputClass} placeholder="+91 000 000 0000" value={formData.phone} onChange={handleInputChange} />
                                         </div>
                                     </div>
                                     <div>
                                         <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Address</label>
-                                        <input type="text" name="address" required className={inputClass} placeholder="123 Main Street, City" value={formData.address} onChange={handleInputChange} />
+                                        <input type="text" name="address" required className={inputClass} placeholder="Campus / Hostel Address" value={formData.address} onChange={handleInputChange} />
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div>
@@ -166,30 +151,17 @@ const RegisterPage = () => {
                                                     <option value="event">Event Host</option>
                                                 </select>
                                             </div>
-                                        ) : role === 'ngo' ? (
-                                            <div>
-                                                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Registration ID</label>
-                                                <input type="text" name="registrationNumber" required className={inputClass} placeholder="NGO-12345" value={formData.registrationNumber} onChange={handleInputChange} />
-                                            </div>
                                         ) : (
                                             <div>
-                                                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">University / Student ID</label>
-                                                <input type="text" name="registrationNumber" required className={inputClass} placeholder="ID-987654321" value={formData.registrationNumber} onChange={handleInputChange} />
+                                                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                                                    {role === 'student' ? 'Student Registration Number' : 'Registration ID'}
+                                                </label>
+                                                <input type="text" name="registrationNumber" required className={inputClass} placeholder={role === 'student' ? "e.g. 2021001" : "NGO-12345"} value={formData.registrationNumber} onChange={handleInputChange} />
                                             </div>
                                         )}
                                     </div>
-
-                                    <button
-                                        type="submit"
-                                        disabled={loading}
-                                        className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 disabled:opacity-50 text-white font-bold py-3.5 rounded-xl transition-all shadow-xl shadow-green-900/30 flex items-center justify-center gap-2 mt-2"
-                                    >
-                                        {loading ? (
-                                            <>
-                                                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                                Creating Account...
-                                            </>
-                                        ) : 'Create Account →'}
+                                    <button type="submit" disabled={loading} className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 disabled:opacity-50 text-white font-bold py-3.5 rounded-xl transition-all shadow-xl shadow-green-900/30 flex items-center justify-center gap-2 mt-2">
+                                        {loading ? 'Creating Account...' : 'Create Account →'}
                                     </button>
                                 </form>
 

@@ -1,5 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import PublicNavbar from '../components/PublicNavbar';
 
 const LandingPage = () => {
     return (
@@ -13,30 +13,7 @@ const LandingPage = () => {
             </div>
 
             {/* Navbar */}
-            <header className="relative z-50 glass border-b border-white/5">
-                <nav className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between py-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-700 rounded-xl flex items-center justify-center text-white font-black text-lg shadow-lg shadow-green-900/50">
-                            F
-                        </div>
-                        <span className="text-xl font-black tracking-tight">
-                            Food<span className="gradient-text">Bridge</span>
-                        </span>
-                    </div>
-                    <div className="hidden md:flex items-center gap-8">
-                        <Link to="/impact" className="text-slate-400 hover:text-white font-medium transition-colors text-sm">Live Impact</Link>
-                        <a href="#how-it-works" className="text-slate-400 hover:text-white font-medium transition-colors text-sm">How It Works</a>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <Link to="/login" className="text-slate-300 hover:text-white font-semibold px-4 py-2 rounded-lg transition-colors text-sm">
-                            Sign In
-                        </Link>
-                        <Link to="/register" className="bg-green-600 hover:bg-green-500 text-white font-bold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-green-900/50 pulse-glow">
-                            Get Started
-                        </Link>
-                    </div>
-                </nav>
-            </header>
+            <PublicNavbar />
 
             {/* Hero Section */}
             <section className="relative z-10 pt-24 pb-32 px-6">
@@ -60,34 +37,34 @@ const LandingPage = () => {
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
                                 to="/register?role=provider"
-                                className="flex items-center gap-4 glass border border-white/5 hover:border-white/20 text-white font-bold px-6 py-3.5 rounded-2xl transition-all w-full sm:w-auto justify-center"
+                                className="flex items-center gap-2 glass border border-green-500/30 hover:border-green-500/60 text-white font-bold px-8 py-4 rounded-2xl transition-all text-base group w-full sm:w-auto justify-center"
                             >
-                                <span className="text-2xl drop-shadow-md">🏪</span>
+                                <span className="text-2xl">🏪</span>
                                 <div className="text-left">
-                                    <div className="text-[10px] text-slate-400 font-black uppercase tracking-widest leading-none mb-1">Provider</div>
-                                    <div className="text-sm md:text-base leading-none">Join as Partner</div>
+                                    <div className="text-sm text-slate-400 font-normal">I have surplus food</div>
+                                    <div>Join as Provider</div>
                                 </div>
                             </Link>
 
                             <Link
                                 to="/register?role=student"
-                                className="flex items-center gap-4 glass border border-slate-700/50 hover:border-indigo-500/30 text-white font-bold px-6 py-3.5 rounded-2xl transition-all w-full sm:w-auto justify-center"
+                                className="flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold px-8 py-4 rounded-2xl transition-all text-base w-full sm:w-auto justify-center shadow-2xl shadow-green-900/50"
                             >
-                                <span className="text-2xl drop-shadow-md text-indigo-400">🎓</span>
+                                <span className="text-2xl">🎓</span>
                                 <div className="text-left">
-                                    <div className="text-[10px] text-indigo-400 font-black uppercase tracking-widest leading-none mb-1">Student</div>
-                                    <div className="text-sm md:text-base leading-none">Grab Meal Deals</div>
+                                    <div className="text-sm text-green-200 font-normal">I need a meal</div>
+                                    <div>Grab Deals</div>
                                 </div>
                             </Link>
 
                             <Link
                                 to="/register?role=ngo"
-                                className="flex items-center gap-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold px-6 py-3.5 rounded-2xl transition-all w-full sm:w-auto justify-center shadow-xl shadow-green-900/40"
+                                className="flex items-center gap-2 glass border border-green-500/30 hover:border-green-500/60 text-white font-bold px-8 py-4 rounded-2xl transition-all text-base group w-full sm:w-auto justify-center"
                             >
-                                <span className="text-2xl drop-shadow-md">🤝</span>
+                                <span className="text-2xl">🤝</span>
                                 <div className="text-left">
-                                    <div className="text-[10px] text-green-200 font-black uppercase tracking-widest leading-none mb-1">NGO / Charity</div>
-                                    <div className="text-sm md:text-base leading-none">Claim Surplus</div>
+                                    <div className="text-sm text-slate-400 font-normal">I represent a charity</div>
+                                    <div>Join as NGO</div>
                                 </div>
                             </Link>
                         </div>

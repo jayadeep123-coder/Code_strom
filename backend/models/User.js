@@ -16,6 +16,7 @@ const userSchema = new mongoose.Schema({
   },
   phone: { type: String, required: true },
   address: { type: String, required: true },
+  registrationNumber: { type: String, default: '' },
   location: {
     type: { type: String, default: 'Point' },
     coordinates: { type: [Number] } // [lng, lat]

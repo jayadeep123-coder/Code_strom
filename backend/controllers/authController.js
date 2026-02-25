@@ -5,7 +5,8 @@ const { geocodeAddress } = require('../utils/geocoder');
 
 exports.register = async (req, res) => {
     try {
-        const { name, email, password, role, providerType, phone, address, coordinates } = req.body;
+        let { name, email, password, role, providerType, phone, address, coordinates, registrationNumber } = req.body;
+        email = email?.toLowerCase()?.trim();
 
         const existingUser = await User.findOne({ email });
         if (existingUser) {
@@ -29,6 +30,7 @@ exports.register = async (req, res) => {
             providerType,
             phone,
             address,
+            registrationNumber,
             location: {
                 type: 'Point',
                 coordinates: coords || [0, 0] // Default to [0,0] if geocoding fails
@@ -48,7 +50,8 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        let { email, password } = req.body;
+        email = email?.toLowerCase()?.trim();
 
         const user = await User.findOne({ email });
         if (!user) {

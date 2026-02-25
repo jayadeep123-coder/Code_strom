@@ -12,7 +12,7 @@ const NGODashboard = () => {
     const { requestPermission } = useNotifications();
     const [listings, setListings] = useState([]);
     const [alerts, setAlerts] = useState([]);
-    const [filters, setFilters] = useState({ category: '', radius: 25000, search: '' });
+    const [filters, setFilters] = useState({ category: '', radius: 25000, search: '', targetAudience: 'ngo' });
     const [loading, setLoading] = useState(true);
     const [viewMode, setViewMode] = useState('list'); // 'list' or 'map'
 
